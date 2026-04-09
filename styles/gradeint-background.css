@@ -1,0 +1,93 @@
+.pattern {
+  content: "";
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  pointer-events: none;
+  background: url(./../assets/images/noise.png);
+  opacity: 0.02;
+}
+.gradient-bg {
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  overflow: hidden;
+  inset: 0;
+}
+.gradients-container {
+  width: 100%;
+  height: 100%;
+  filter: blur(100px);
+  transform: translate3d(0, 0, 0);
+}
+
+.gradients-container > div {
+  border-radius: 50%;
+  opacity: 0.2;
+}
+
+.g1 {
+  position: absolute;
+  mix-blend-mode: var(--blending);
+  background: radial-gradient(
+      circle at center,
+      rgba(var(--color1)) 0,
+      rgba(var(--color1)) 50%
+    )
+    no-repeat;
+  width: var(--circle);
+  height: var(--circle);
+  top: calc(100% - var(--circle) / 2);
+  left: calc(100% - var(--circle) / 2);
+  transform-origin: center center;
+  animation: moveVertical 30s ease infinite;
+}
+.g2 {
+  display: none;
+  position: absolute;
+  mix-blend-mode: var(--blending);
+  background: radial-gradient(
+      circle at center,
+      rgba(var(--color2)) 0,
+      rgba(var(--color2)) 50%
+    )
+    no-repeat;
+  width: var(--circle);
+  height: var(--circle);
+  top: calc(10% - var(--circle) / 2);
+  left: calc(10% - var(--circle) / 2);
+  transform-origin: calc(50% - 400px);
+  animation: moveInCircle 20s reverse infinite;
+}
+.g3 {
+  mix-blend-mode: var(--blending);
+  position: absolute;
+  background: radial-gradient(
+      circle at center,
+      rgba(var(--color3)) 0,
+      rgba(var(--color3)) 50%
+    )
+    no-repeat;
+  width: var(--circle);
+  height: var(--circle);
+  top: calc(50% - var(--circle) / 2 + 220px);
+  left: calc(50% - var(--circle) / 2 + 500px);
+  transform-origin: calc(50% + 400px);
+  animation: moveInCircle 40s linear infinite;
+}
+.interactive {
+  mix-blend-mode: var(--blending);
+  background: radial-gradient(
+      circle at center,
+      rgba(var(--color4)) 0,
+      rgba(var(--color4)) 50%
+    )
+    no-repeat;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
+}

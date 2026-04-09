@@ -1,0 +1,116 @@
+.accordion {
+  display: flex;
+  gap: 20px;
+}
+.accordion__col {
+  position: relative;
+  z-index: 1;
+  height: 82vh;
+  overflow: hidden;
+  border-radius: 20px;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 210px;
+  cursor: pointer;
+  transition: all 1s;
+}
+
+.accordion__col.active {
+  width: 100%;
+  flex: 5;
+}
+
+.accordion__col.active .accordion__start {
+  opacity: 0;
+  transition-delay: 0.1s;
+}
+
+.accordion__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transition: all 1s;
+}
+
+.accordion__bg img {
+  display: block;
+}
+
+.accordion__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(18, 02, 24, 0.35);
+}
+
+[data-parallax-target] {
+  height: 120%;
+  width: 110%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  top: -10%;
+  transform-origin: 50% 50%;
+}
+
+.accordion__start {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  inset: 0;
+  font-size: 20px;
+  transition: var(--transition);
+  transition-delay: 0.3s;
+}
+.accordion__content {
+  padding: 0 88px;
+}
+.accordion__header {
+  overflow: hidden;
+  margin-bottom: 23px;
+  padding-bottom: 10px;
+}
+
+.accordion__header h2 {
+  font-weight: 300;
+  font-size: 100px;
+  line-height: 90%;
+  padding-bottom: 10px;
+  margin-bottom: -10px;
+  background: var(--gradient-3);
+  text-fill-color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(0, 130%) rotate(10deg);
+  transition: var(--transition);
+  transition-duration: 1s;
+}
+
+.accordion__col.active .accordion__header h2 {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(0, 0) rotate(0);
+}
+
+.accordion__desc p {
+  width: 383px;
+  font-weight: 400;
+  line-height: 140%;
+  color: #ffeffd;
+  font-size: 20px;
+  opacity: 0;
+  transform: translate(0, 20%);
+  transition: var(--transition);
+  transition-duration: 1s;
+  font-kerning: none;
+}
+
+.accordion__col.active .accordion__desc p {
+  opacity: 0.8;
+  transform: translate(0, 0);
+}
